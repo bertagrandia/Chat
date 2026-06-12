@@ -1,0 +1,55 @@
+<div class="layout">
+  <header class="topbar">
+    <span class="logo">ChatJWT</span>
+    <span class="user-info">{{ currentUser()?.displayName ?? currentUser()?.email }}</span>
+    <button class="btn-logout" (click)="logout()">Salir</button>
+  </header>
+
+  <div class="content">
+    <section class="panel">
+      <div class="panel-header">
+        <h3>Salas</h3>
+        <button class="btn-add" (click)="showCreateRoom.set(!showCreateRoom())">+</button>
+      </div>
+
+      @if (showCreateRoom()) {
+        <div class="create-room-form">
+          <input [(ngModel)]="newRoomName" placeholder="Nombre de la sala" />
+          <input [(ngModel)]="newRoomDescription" placeholder="Descripción (opcional)" />
+          <button (click)="createRoom()">Crear</button>
+        </div>
+      }
+
+      <ul class="list">
+        @for (room of rooms(); track room.id) {
+          <li (click)="openRoom(room.id!)">
+            <span class="room-icon">#</span>
+            <span>{{ room.name }}</span>
+          </li>
+        }
+        @empty {
+          <li class="empty">No hay salas aún</li>
+        }
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h3>Usuarios</h3>
+      </div>
+      <ul class="list">
+        @for (user of users(); track user.uid) {
+          @if (user.uid !== currentUser()?.uid) {
+            <li (click)="openPrivateChat(user.uid)">
+              <span class="user-avatar">{{ user.displayName[0] | uppercase }}</span>
+              <span>{{ user.displayName }}</span>
+            </li>
+          }
+        }
+        @empty {
+          <li class="empty">No hay otros usuarios</li>
+        }
+      </ul>
+    </section>
+  </div>
+</div>

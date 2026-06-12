@@ -1,0 +1,28 @@
+<div class="chat-layout">
+  <header class="chat-header">
+    <button class="btn-back" (click)="goBack()">←</button>
+    <h3>Chat privado</h3>
+  </header>
+
+  <div class="messages" #messagesContainer>
+    @for (msg of messages(); track msg.id) {
+      <div class="message" [class.own]="msg.senderUid === currentUser()?.uid">
+        <span class="sender">{{ msg.senderName }}</span>
+        <p class="text">{{ msg.text }}</p>
+        <span class="time">{{ msg.timestamp | date:'HH:mm' }}</span>
+      </div>
+    }
+    @empty {
+      <p class="empty">Sin mensajes. ¡Di hola!</p>
+    }
+  </div>
+
+  <footer class="chat-input">
+    <input
+      [(ngModel)]="newMessage"
+      (keyup.enter)="sendMessage()"
+      placeholder="Escribe un mensaje..."
+    />
+    <button (click)="sendMessage()">Enviar</button>
+  </footer>
+</div>
